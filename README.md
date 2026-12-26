@@ -33,8 +33,12 @@ Removals include:
   - Daily Goals
   - Missions
   - Contests
+  - Season
   - Seasonal Event
+  - Path of Valor
+  - Path of Glory
   - Penta Drill
+- Zoom animation when popups and some pages open
 
 Bonus:
 - Change all girl images to Pokemons (Credits to Zoopokemon)

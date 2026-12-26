@@ -2,7 +2,7 @@
 // @name         Several Yeets
 // @namespace    hh-several-yeets
 // @author       arush
-// @version      1.1.0
+// @version      1.2.2
 // @description  Removes a few unnecessary things to make it less cluttered (Only Tested on hentaiheroes).
 // @match        *://*.hentaiheroes.com/*
 // @match        *://*.haremheroes.com/*
@@ -152,7 +152,10 @@ async function severalYeets() {
         { key: 'dailyGoals', label: 'Daily Goals', page: 'activities', selector: '.daily-goals-claim-all-reward', default: false },
         { key: 'missions', label: 'Missions', page: 'activities', selector: '.missions-claim-all-reward', default: true },
         { key: 'contests', label: 'Contests', page: 'activities', selector: '.contest-claim-all', default: false },
+        { key: 'season', label: 'Season', page: 'season.html', selector: '#claim-all', default: true },
         { key: 'seasonal', label: 'Seasonal Event', page: 'seasonal', selector: '.mega-claim-reward[rel="claim_all"]', default: false },
+        { key: 'pathOfValor', label: 'Path of Valor', page: 'path-of-valor', selector: '.potions-paths-tier #claim-all', default: false },
+        { key: 'pathOfGlory', label: 'Path of Glory', page: 'path-of-glory', selector: '.potions-paths-tier #claim-all', default: false },
         { key: 'pentaDrill', label: 'Penta Drill', page: 'penta-drill', selector: '#claim-all', default: true },
     ];
 
@@ -166,6 +169,22 @@ async function severalYeets() {
                 `);
             }
         });
+    }
+
+    function removePopupAnimation() {
+        GM_addStyle(`
+            .popup_wrapper.pop-transition-wrapper > .popup,
+            .popup_wrapper.pop-transition-wrapper > .popup_background {
+                transition: none !important;
+            }
+        `);
+
+        // Some pages (market, harem, clubs...) play the same zoom when they open.
+        // The last @keyframes with a given name wins, and the game adds its styles
+        // to <head>, so this has to be placed after <head> to override them.
+        const pageAnimationOverride = document.createElement('style');
+        pageAnimationOverride.textContent = '@keyframes pop_in_fake_kf {}';
+        document.documentElement.appendChild(pageAnimationOverride);
     }
 
     function changeGirlsToPokemons() {
@@ -235,6 +254,8 @@ async function severalYeets() {
             removeChampionsGirl:
                 { enabled: true },
             removeClaimAllButtons:
+                { enabled: true },
+            removePopupAnimation:
                 { enabled: true },
             changeGirlsToPokemons:
                 { enabled: true },
@@ -378,6 +399,21 @@ async function severalYeets() {
         registerModule({
             group: 'several_yeets',
             configSchema: {
+                baseKey: 'removePopupAnimation',
+                label: 'Remove zoom animation from popups and pages',
+                default: true,
+            },
+            run() {
+                config.removePopupAnimation = {
+                    enabled: true,
+                };
+            },
+        });
+        config.removePopupAnimation.enabled = false;
+
+        registerModule({
+            group: 'several_yeets',
+            configSchema: {
                 baseKey: 'changeGirlsToPokemons',
                 label: 'Change girls images to Pokemons (Credits to Zoopokemon)',
                 default: true,
@@ -427,6 +463,10 @@ async function severalYeets() {
 
     if (CONFIG.removeClaimAllButtons.enabled) {
         removeClaimAllButtons(CONFIG.removeClaimAllButtons);
+    }
+
+    if (CONFIG.removePopupAnimation.enabled) {
+        removePopupAnimation();
     }
 
     if (CONFIG.changeGirlsToPokemons.enabled) {
