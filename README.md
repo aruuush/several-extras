@@ -29,7 +29,12 @@ Removals include:
 - An ad from Market page which blocks part of the filter (Not useful for card holders)
 - Keep only 4 slots labyrinth (Yeah kinda useless)
 - Champions girl from Champions page
-- Claim All button from PD page
+- Claim All buttons
+  - Daily Goals
+  - Missions
+  - Contests
+  - Seasonal Event
+  - Penta Drill
 
 Bonus:
 - Change all girl images to Pokemons (Credits to Zoopokemon)

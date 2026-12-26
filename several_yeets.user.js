@@ -2,7 +2,7 @@
 // @name         Several Yeets
 // @namespace    hh-several-yeets
 // @author       arush
-// @version      1.0.10
+// @version      1.1.0
 // @description  Removes a few unnecessary things to make it less cluttered (Only Tested on hentaiheroes).
 // @match        *://*.hentaiheroes.com/*
 // @match        *://*.haremheroes.com/*
@@ -147,14 +147,25 @@ async function severalYeets() {
         }
     }
 
-    function removeClaimAllButtonFromPD() {
-        if (window.location.pathname.includes('penta-drill')) {
-            GM_addStyle(`
-                #claim-all {
-                    display: none !important;
-                }
-            `);
-        }
+    // Each entry is a sub setting of "Remove claim all buttons"
+    const CLAIM_ALL_BUTTONS = [
+        { key: 'dailyGoals', label: 'Daily Goals', page: 'activities', selector: '.daily-goals-claim-all-reward', default: false },
+        { key: 'missions', label: 'Missions', page: 'activities', selector: '.missions-claim-all-reward', default: true },
+        { key: 'contests', label: 'Contests', page: 'activities', selector: '.contest-claim-all', default: false },
+        { key: 'seasonal', label: 'Seasonal Event', page: 'seasonal', selector: '.mega-claim-reward[rel="claim_all"]', default: false },
+        { key: 'pentaDrill', label: 'Penta Drill', page: 'penta-drill', selector: '#claim-all', default: true },
+    ];
+
+    function removeClaimAllButtons(settings) {
+        CLAIM_ALL_BUTTONS.forEach(({ key, page, selector }) => {
+            if (settings[key] && window.location.pathname.includes(page)) {
+                GM_addStyle(`
+                    ${selector} {
+                        display: none !important;
+                    }
+                `);
+            }
+        });
     }
 
     function changeGirlsToPokemons() {
@@ -223,7 +234,7 @@ async function severalYeets() {
                 { enabled: true },
             removeChampionsGirl:
                 { enabled: true },
-            removeClaimAllButtonFromPD:
+            removeClaimAllButtons:
                 { enabled: true },
             changeGirlsToPokemons:
                 { enabled: true },
@@ -350,17 +361,19 @@ async function severalYeets() {
         registerModule({
             group: 'several_yeets',
             configSchema: {
-                baseKey: 'removeClaimAllButtonFromPD',
-                label: 'Remove claim all button from penta drill',
+                baseKey: 'removeClaimAllButtons',
+                label: 'Remove claim all buttons',
                 default: true,
+                subSettings: CLAIM_ALL_BUTTONS.map(({ key, label, default: isDefault }) => ({ key, label, default: isDefault })),
             },
-            run() {
-                config.removeClaimAllButtonFromPD = {
+            run(subSettings) {
+                config.removeClaimAllButtons = {
                     enabled: true,
+                    ...subSettings,
                 };
             },
         });
-        config.removeClaimAllButtonFromPD.enabled = false;
+        config.removeClaimAllButtons.enabled = false;
 
         registerModule({
             group: 'several_yeets',
@@ -412,8 +425,8 @@ async function severalYeets() {
         removeChampionsGirl();
     }
 
-    if (CONFIG.removeClaimAllButtonFromPD.enabled) {
-        removeClaimAllButtonFromPD();
+    if (CONFIG.removeClaimAllButtons.enabled) {
+        removeClaimAllButtons(CONFIG.removeClaimAllButtons);
     }
 
     if (CONFIG.changeGirlsToPokemons.enabled) {
