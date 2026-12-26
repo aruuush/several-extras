@@ -2,7 +2,7 @@
 // @name         Several Yeets
 // @namespace    hh-several-yeets
 // @author       arush
-// @version      1.2.2
+// @version      1.2.3
 // @description  Removes a few unnecessary things to make it less cluttered (Only Tested on hentaiheroes).
 // @match        *://*.hentaiheroes.com/*
 // @match        *://*.haremheroes.com/*
@@ -150,8 +150,8 @@ async function severalYeets() {
     // Each entry is a sub setting of "Remove claim all buttons"
     const CLAIM_ALL_BUTTONS = [
         { key: 'dailyGoals', label: 'Daily Goals', page: 'activities', selector: '.daily-goals-claim-all-reward', default: false },
-        { key: 'missions', label: 'Missions', page: 'activities', selector: '.missions-claim-all-reward', default: true },
-        { key: 'contests', label: 'Contests', page: 'activities', selector: '.contest-claim-all', default: false },
+        { key: 'missions', label: 'Missions', page: 'activities', selector: '.missions-claim-all-reward', default: false },
+        { key: 'contests', label: 'Contests', page: 'activities', selector: '.contest-claim-all', default: true },
         { key: 'season', label: 'Season', page: 'season.html', selector: '#claim-all', default: true },
         { key: 'seasonal', label: 'Seasonal Event', page: 'seasonal', selector: '.mega-claim-reward[rel="claim_all"]', default: false },
         { key: 'pathOfValor', label: 'Path of Valor', page: 'path-of-valor', selector: '.potions-paths-tier #claim-all', default: false },
