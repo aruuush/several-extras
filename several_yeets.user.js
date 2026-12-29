@@ -152,11 +152,11 @@ async function severalYeets() {
         { key: 'dailyGoals', label: 'Daily Goals', page: 'activities', selector: '.daily-goals-claim-all-reward', default: false },
         { key: 'missions', label: 'Missions', page: 'activities', selector: '.missions-claim-all-reward', default: false },
         { key: 'contests', label: 'Contests', page: 'activities', selector: '.contest-claim-all', default: true },
-        { key: 'season', label: 'Season', page: 'season.html', selector: '#claim-all', default: true },
+        { key: 'season', label: 'Season', page: 'season.html', selector: '#claim-all', default: false },
         { key: 'seasonal', label: 'Seasonal Event', page: 'seasonal', selector: '.mega-claim-reward[rel="claim_all"]', default: false },
         { key: 'pathOfValor', label: 'Path of Valor', page: 'path-of-valor', selector: '.potions-paths-tier #claim-all', default: false },
         { key: 'pathOfGlory', label: 'Path of Glory', page: 'path-of-glory', selector: '.potions-paths-tier #claim-all', default: false },
-        { key: 'pentaDrill', label: 'Penta Drill', page: 'penta-drill', selector: '#claim-all', default: true },
+        { key: 'pentaDrill', label: 'Penta Drill', page: 'penta-drill', selector: '#claim-all', default: false },
     ];
 
     function removeClaimAllButtons(settings) {
