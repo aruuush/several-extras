@@ -2,7 +2,7 @@
 // @name         Several Yeets
 // @namespace    hh-several-yeets
 // @author       arush
-// @version      1.2.4
+// @version      1.2.6
 // @description  Removes a few unnecessary things to make it less cluttered (Only Tested on hentaiheroes).
 // @match        *://*.hentaiheroes.com/*
 // @match        *://*.haremheroes.com/*
@@ -177,14 +177,19 @@ async function severalYeets() {
             .popup_wrapper.pop-transition-wrapper > .popup_background {
                 transition: none !important;
             }
-        `);
 
-        // Some pages (market, harem, clubs...) play the same zoom when they open.
-        // The last @keyframes with a given name wins, and the game adds its styles
-        // to <head>, so this has to be placed after <head> to override them.
-        const pageAnimationOverride = document.createElement('style');
-        pageAnimationOverride.textContent = '@keyframes pop_in_fake_kf {}';
-        document.documentElement.appendChild(pageAnimationOverride);
+            /* Some pages play the same zoom when they open */
+            #shops .shop-container,
+            #love-raids,
+            #harem_whole .haremdex-wrapper,
+            #waifu-page .waifu-page-container,
+            #list_clubs .club-main-container,
+            #hero_club .club-main-container,
+            #sex_friends .global-container,
+            .mega-event-panel {
+                animation: none !important;
+            }
+        `);
     }
 
     function changeGirlsToPokemons() {
@@ -242,23 +247,23 @@ async function severalYeets() {
         // defaults
         let config = {
             removeAllBackgrounds:
-                { enabled: true },
+                { enabled: false },
             removeWaifuButtons:
-                { enabled: true },
+                { enabled: false },
             removeCreditsFromLabyrinthPlusPlus:
                 { enabled: true },
             removeMarketAds:
                 { enabled: false },
             removeExcessLabyrinthSlots:
-                { enabled: true },
+                { enabled: false },
             removeChampionsGirl:
-                { enabled: true },
+                { enabled: false },
             removeClaimAllButtons:
                 { enabled: true },
             removePopupAnimation:
-                { enabled: true },
+                { enabled: false },
             changeGirlsToPokemons:
-                { enabled: true },
+                { enabled: false },
         };
 
         // changing config requires HH++
@@ -294,7 +299,7 @@ async function severalYeets() {
             configSchema: {
                 baseKey: 'removeAllBackgrounds',
                 label: 'Remove all the backgrounds',
-                default: true,
+                default: false,
             },
             run() {
                 config.removeAllBackgrounds = {
@@ -309,7 +314,7 @@ async function severalYeets() {
             configSchema: {
                 baseKey: 'removeWaifuButtons',
                 label: 'Remove waifu buttons from home screen',
-                default: true,
+                default: false,
             },
             run() {
                 config.removeWaifuButtons = {
@@ -354,7 +359,7 @@ async function severalYeets() {
             configSchema: {
                 baseKey: 'removeExcessLabyrinthSlots',
                 label: 'Remove excess labyrinth slots (keep only first 4)',
-                default: true,
+                default: false,
             },
             run() {
                 config.removeExcessLabyrinthSlots = {
@@ -369,7 +374,7 @@ async function severalYeets() {
             configSchema: {
                 baseKey: 'removeChampionsGirl',
                 label: 'Remove champions girl image',
-                default: true,
+                default: false,
             },
             run() {
                 config.removeChampionsGirl = {
@@ -401,7 +406,7 @@ async function severalYeets() {
             configSchema: {
                 baseKey: 'removePopupAnimation',
                 label: 'Remove zoom animation from popups and pages',
-                default: true,
+                default: false,
             },
             run() {
                 config.removePopupAnimation = {
@@ -416,7 +421,7 @@ async function severalYeets() {
             configSchema: {
                 baseKey: 'changeGirlsToPokemons',
                 label: 'Change girls images to Pokemons (Credits to Zoopokemon)',
-                default: true,
+                default: false,
             },
             run() {
                 config.changeGirlsToPokemons = {
